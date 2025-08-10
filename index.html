@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Val Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+  <meta property="og:title" content="Valstore" />
+  <meta property="og:description" content="Confira a Valstore!" />
+  <meta property="og:image" content="https://valstore.netlify.app/valstore.jpeg" />
+  <meta property="og:url" content="https://valstore.netlify.app/" />
+  <meta property="og:type" content="website" />
+  <style>
+    body {
+      background: #fff;
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      background: #ec1c24;
+      color: #fff;
+      padding: 1.5rem 2rem 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+    .menu-btn {
+      background: #fff;
+      color: #ec1c24;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.5rem 1.2rem;
+      margin-right: 1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #00000011;
+      transition: background 0.2s, color 0.2s;
+    }
+    .menu-btn:hover {
+      background: #111;
+      color: #fff;
+    }
+    .header-center {
+      flex: 0 1 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .header-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: none;
+    }
+    .header-subtitle {
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-top: 0.3rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+      text-shadow: none;
+    }
+    .header-right {
+      min-width: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+      min-width: 0;
+    }
+    .logo-img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin-left: 1rem;
+      background: none;
+      box-shadow: 0 4px 24px #00000033;
+      transition: width 0.2s, height 0.2s;
+    }
+    .produtos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      flex: 1;
+    }
+    .card {
+      background: #fff;
+      color: #111;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px #00000022;
+      border: 2.5px solid #111;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 1rem 1rem;
+      transition: transform 0.2s, border 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 24px #00000033;
+      border: 2.5px solid #ec1c24;
+    }
+    .card img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      background: #f5f5f5;
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      margin: 0.5rem 0 0.2rem 0;
+      font-weight: 700;
+      text-align: center;
+      color: #ec1c24;
+      text-shadow: none;
+    }
+    .card p {
+      font-size: 1rem;
+      margin: 0.2rem 0 0.5rem 0;
+      text-align: center;
+      color: #111;
+      text-shadow: none;
+    }
+    .preco {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      background: #ec1c24;
+      padding: 0.2rem 1.2rem;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .zap-btn {
+      background: #25d366;
+      color: #fff;
+      border: none;
+      border-radius: 2rem;
+      padding: 0.7rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      width: 90%;
+      margin: 1.2rem auto 0 auto;
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .zap-btn:hover {
+      background: #128c7e;
+      color: #fff;
+    }
+    .erro-produtos {
+      color: #ec1c24;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px #00000011;
+      max-width: 400px;
+      margin: 3rem auto 0 auto;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border: 2px solid #111;
+    }
+    .footer {
+      background: #ec1c24;
+      color: #fff;
+      text-align: center;
+      padding: 1.2rem 0 1.2rem 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-top: auto;
+    }
+    @media (max-width: 1000px) {
+      .produtos { gap: 1rem; }
+      .card { width: 90vw; max-width: 350px; }
+      .header-title { font-size: 2.3rem; }
+      .logo-img { width: 80px; height: 80px; }
+      .header {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .header-left, .header-right {
+        flex: none;
+      }
+      .header-center {
+        flex: none;
+      }
+    }
+    @media (max-width: 700px) {
+      .produtos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+        padding: 1rem 0.2rem;
+      }
+      .card {
+        width: 97%;
+        max-width: 180px;
+        border-width: 1.5px;
+        padding: 0.7rem 0.2rem 0.7rem 0.2rem;
+        margin: 0 auto;
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .card img {
+        width: 100px;
+        height: 100px;
+      }
+      .card .zap-btn {
+        margin-top: auto;
+      }
+      .header {
+        flex-direction: column;
+        align-items: center;
+        padding: 0.7rem 0.2rem 0.5rem 0.2rem;
+      }
+      .header-center {
+        order: 1;
+        width: 100%;
+        text-align: center;
+      }
+      .header-title {
+        font-size: 2rem;
+      }
+      .header-subtitle {
+        font-size: 1rem;
+      }
+      .header-left {
+        order: 2;
+        margin: 0.7rem 0 0.5rem 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .menu-btn {
+        width: 90vw;
+        max-width: 320px;
+        font-size: 1.1rem;
+        margin: 0 auto;
+        display: block;
+      }
+      .header-right {
+        order: 3;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+      }
+      .logo-img {
+        width: 44px;
+        height: 44px;
+      }
+      .cart-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .cart-count {
+        font-size: 0.8rem;
+        width: 1rem;
+        height: 1rem;
+      }
+      .zap-btn {
+        width: 90%;
+        font-size: 1rem;
+        margin: 1rem auto 0 auto;
+        padding: 0.6rem 1rem;
+      }
+      .preco {
+        font-size: 1.1rem;
+        margin-bottom: 0.7rem;
+        padding: 0.15rem 0.7rem;
+      }
+      .card h2 {
+        font-size: 1.1rem;
+        margin: 0.5rem 0 0.2rem 0;
+      }
+      .card p {
+        font-size: 0.97rem;
+        margin: 0.2rem 0 0.5rem 0;
+      }
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background: rgba(0,0,0,0.45);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      color: #111;
+      margin: 5% auto;
+      padding: 2.5rem 2rem 2rem 2rem;
+      border-radius: 1.2rem;
+      max-width: 480px;
+      box-shadow: 0 8px 32px #00000033;
+      position: relative;
+      text-align: left;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      border: 2px solid #ec1c24;
+    }
+    .close-modal {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      color: #111;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    .close-modal:hover {
+      color: #ec1c24;
+    }
+    @media (max-width: 600px) {
+      .modal-content {
+        max-width: 95vw;
+        padding: 1.2rem 0.7rem 1.2rem 0.7rem;
+        font-size: 1rem;
+      }
+    }
+    .cart-btn {
+      background: #fff;
+      border: none;
+      margin-left: 1.2rem;
+      position: relative;
+      cursor: pointer;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px #00000011;
+      padding: 0.3rem 0.3rem 0.3rem 0.3rem;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-btn:hover {
+      background: #ec1c24;
+    }
+    .cart-count {
+      position: absolute;
+      top: 0.1rem;
+      right: 0.1rem;
+      background: #ec1c24;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px #00000022;
+    }
+    @media (max-width: 1000px) {
+      .logo-img { width: 80px; height: 80px; }
+      .cart-btn svg { width: 28px; height: 28px; }
+      .cart-count { font-size: 0.9rem; width: 1.2rem; height: 1.2rem; }
+    }
+    @media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 0.5rem;
+  }
+
+  .header-left,
+  .header-right {
+    width: 100%;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .header-left img,
+  .header-right img {
+    max-height: 40px;
+  }
+
+  .cart-count {
+    position: relative;
+    top: -10px;
+    right: -10px;
+  }
+}
+  
+
+    .zoom-modal-content {
+      background: transparent;
+      box-shadow: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      max-width: 95vw;
+      max-height: 95vh;
+    }
+    #zoomImg {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 1.2rem;
+      box-shadow: 0 8px 32px #00000055;
+      background: #fff;
+    }
+    @media (max-width: 600px) {
+      #zoomImg {
+        max-width: 98vw;
+        max-height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left" style="display: flex; align-items: center; gap: 1rem;">
+  <button class="menu-btn" id="quemSomosBtn">Quem Somos</button>
+
+  <input type="text" id="searchInput" placeholder="Buscar..."
+         style="padding: 0.4rem 1rem; font-size: 1rem; border-radius: 6px; border: none; outline: none;">
+
+  <!-- Ícone do Instagram, bem próximo da busca -->
+  <a href="https://www.instagram.com/valstoredf?utm_source=qr&igsh=dHR6OHpzMm50dDR5" target="_blank">
+    <img src="img/instagram.png" alt="Instagram"
+         style="height: 40px; vertical-align: middle; cursor: pointer;">
+  </a>
+</div>
+    
+   
+    
+
+    <div class="header-center">
+      <div class="header-title">Val Store</div>
+      <div class="header-subtitle">Sua paixão pelo futebol começa aqui</div>
+    </div>
+    <div class="header-right">
+      <img class="logo-img" src="fut.png" alt="Logo Futebol">
+      <button class="cart-btn" id="cartBtn">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M7 20a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.2 16h9.6c.8 0 1.5-.5 1.7-1.3l2.5-8.2A1 1 0 0 0 20 5H6.2l-.3-1.1A2 2 0 0 0 4 2H1v2h2.2l3.6 12.6A2 2 0 0 0 8.7 18h8.6v-2H8.7l-.2-.7z" fill="#111"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <!-- Modal Quem Somos -->
+  <div id="quemSomosModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeQuemSomos">&times;</span>
+      <h2>Quem Somos</h2>
+      <p>
+        Bem-vindo à <strong>Val Store</strong>, a loja do Herivalton, apaixonado por futebol e especialista em camisas de times nacionais, internacionais e seleções!<br><br>
+        Aqui você encontra <strong>roupas de qualidade</strong> e selecionadas para os verdadeiros fãs do esporte. Nosso atendimento é feito com dedicação no Distrito Federal, com entregas rápidas e seguras em toda a região.<br><br>
+        A Val Store nasceu para vestir torcedores de todas as idades, colecionadores e amantes do futebol. Se você vibra com seu time, sonha com a camisa da seleção ou quer presentear alguém especial, este é o seu lugar!<br><br>
+        <strong>Val Store</strong> – Para quem vive a paixão pelo futebol dentro e fora dos estádios. Sinta-se em casa, escolha sua camisa e fale direto com o Herivalton pelo WhatsApp. Aqui, o futebol é mais do que um jogo: é identidade, é emoção, é estilo!
+      </p>
+    </div>
+  </div>
+  <!-- Modal Carrinho -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeCartModal">&times;</span>
+      <h2>Seu Carrinho</h2>
+      <div id="cartItems"></div>
+      <button class="zap-btn" id="whatsAppCartBtn" style="margin-top:1.5rem; width:100%; font-size:1.1rem;">Entrar em contato com o vendedor</button>
+    </div>
+  </div>
+  <!-- Modal Zoom Imagem -->
+  <div id="zoomModal" class="modal">
+    <div class="zoom-modal-content">
+      <span class="close-modal" id="closeZoomModal">&times;</span>
+      <img id="zoomImg" src="" alt="Imagem ampliada" />
+    </div>
+  </div>
+  <!-- Modal de Confirmação Estoque -->
+  <div id="confirmEstoqueModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeConfirmEstoque">&times;</span>
+      <h2>Atenção</h2>
+      <p>Atenção: O estoque é limitado! Após escolher, você será direcionado ao vendedor para confirmar a disponibilidade.</p>
+      <button id="confirmEstoqueBtn" class="zap-btn" style="width:100%;font-size:1.1rem;">Continuar para o WhatsApp</button>
+    </div>
+  </div>
+  <!-- Aviso de estoque e tamanho -->
+  <div style="background:#fff3cd; color:#856404; border:1.5px solid #ffeeba; border-radius:8px; padding: 1rem; margin: 1.5rem auto 0 auto; max-width: 900px; font-size:1.1rem; text-align:center;">
+    Atenção: O estoque é limitado! Após escolher sua camisa, confirme a disponibilidade e informe o tamanho desejado (P, M, G ou GG) ao vendedor.
+  </div>
+  <section class="produtos" id="produtos">
+    <!-- Produtos serão inseridos aqui via JS -->
+  </section>
+  <div style="text-align:center; margin: 2rem 0;">
+    <button id="carregarMaisBtn" style="display:none; background:#ec1c24; color:#fff; border:none; border-radius:1.2rem; padding:0.9rem 2.2rem; font-size:1.2rem; font-weight:700; cursor:pointer; box-shadow:0 2px 8px #00000011;">Carregar Mais</button>
+  </div>
+  <div class="footer">
+    Val Store - Camisas de Futebol - Antedimento no Distrito Federal 
+    © 2025 Val Store. Todos os direitos reservados. Contato: (61) 99555-1964
+  </div>
+  <script>
+    // Substitua pelo ID da sua planilha
+    const SHEET_ID = '1QviMI4Qn736mfYTD3cEUnliHHTHj6VbygzjTbiaDAa0';
+    // Nome da aba (Sheet) - geralmente 'Página1' ou 'Sheet1'
+    const SHEET_NAME = 'Página1';
+    // Monta a URL para buscar os dados como JSON
+    const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${SHEET_NAME}`;
+
+    function formatarPreco(valor) {
+      return 'R$ ' + Number(valor).toFixed(2).replace('.', ',');
+    }
+
+    // Carrinho de compras
+    let cart = [];
+    function atualizarCarrinho() {
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+    function adicionarAoCarrinho(produto) {
+      cart.push(produto);
+      atualizarCarrinho();
+    }
+    function removerDoCarrinho(index) {
+      cart.splice(index, 1);
+      atualizarCarrinho();
+      renderizarCarrinho();
+    }
+    function renderizarCarrinho() {
+      const cartItems = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="color:#ec1c24; text-align:center;">Seu carrinho está vazio.</p>';
+        document.getElementById('whatsAppCartBtn').disabled = true;
+        document.getElementById('whatsAppCartBtn').style.opacity = 0.6;
+      } else {
+        document.getElementById('whatsAppCartBtn').disabled = false;
+        document.getElementById('whatsAppCartBtn').style.opacity = 1;
+        const total = cart.reduce((acc, p) => acc + Number(p.preco), 0);
+        cartItems.innerHTML = cart.map((p, i) => `
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+            <img src="${p.imagem}" alt="${p.nome}" style="width:50px;height:50px;object-fit:contain;border-radius:0.5rem;background:#f5f5f5;border:1px solid #eee;">
+            <div style="flex:1;">
+              <div style="font-weight:700;color:#ec1c24;">${p.nome}</div>
+              <div style="font-size:0.95rem;">${p.descricao}</div>
+              <div style="font-size:1rem;font-weight:700;">R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</div>
+            </div>
+            <button onclick="removerDoCarrinho(${i})" style="background:#fff;color:#ec1c24;border:1.5px solid #ec1c24;border-radius:50%;width:2rem;height:2rem;font-size:1.2rem;cursor:pointer;">&times;</button>
+          </div>
+        `).join('') +
+        `<div style="text-align:right;font-size:1.2rem;font-weight:700;margin:1.2rem 0 0.5rem 0;color:#25d366;">
+          Total: <span style='background:#111;color:#fff;padding:0.2rem 1.2rem;border-radius:1rem;'>R$ ${total.toFixed(2).replace('.', ',')}</span>
+        </div>`;
+      }
+    }
+    document.getElementById('cartBtn').onclick = () => {
+      document.getElementById('cartModal').style.display = 'flex';
+      renderizarCarrinho();
+    };
+    document.getElementById('closeCartModal').onclick = () => {
+      document.getElementById('cartModal').style.display = 'none';
+    };
+    // Fecha modal ao clicar fora
+    window.addEventListener('click', function(event) {
+      const cartModal = document.getElementById('cartModal');
+      if (event.target === cartModal) {
+        cartModal.style.display = 'none';
+      }
+    });
+    document.getElementById('whatsAppCartBtn').onclick = () => {
+      if (cart.length === 0) return;
+      document.getElementById('confirmEstoqueModal').style.display = 'flex';
+    };
+    document.getElementById('closeConfirmEstoque').onclick = () => {
+      document.getElementById('confirmEstoqueModal').style.display = 'none';
+    };
+    window.addEventListener('click', function(event) {
+      const confirmEstoqueModal = document.getElementById('confirmEstoqueModal');
+      if (event.target === confirmEstoqueModal) {
+        confirmEstoqueModal.style.display = 'none';
+      }
+    });
+    document.getElementById('confirmEstoqueBtn').onclick = () => {
+      let msg = 'Olá, tenho interesse nos seguintes produtos:%0A';
+      cart.forEach(p => {
+        msg += `- ${p.nome} (R$ ${Number(p.preco).toFixed(2).replace('.', ',')}) - ${p.descricao}%0A`;
+      });
+      window.open(`https://wa.me/5561995551964?text=${msg}`,'_blank');
+      document.getElementById('confirmEstoqueModal').style.display = 'none';
+    };
+
+    function criarCard(produto) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${produto.imagem}" alt="${produto.nome}" class="produto-img">
+        <h2>${produto.nome}</h2>
+        <p>${produto.descricao}</p>
+        <div class="preco">${formatarPreco(produto.preco)}</div>
+        <button class="zap-btn" style="width:100%;font-size:1.1rem;">Adicionar ao Carrinho</button>
+      `;
+      // Evento de zoom na imagem
+      card.querySelector('.produto-img').onclick = () => {
+        zoomImg.src = produto.imagem;
+        zoomImg.alt = produto.nome;
+        zoomModal.style.display = 'flex';
+      };
+      // Corrigir onclick do botão carrinho
+      card.querySelector('.zap-btn').onclick = () => adicionarAoCarrinho(produto);
+      return card;
+    }
+
+    function processarDados(json) {
+      // Remove o prefixo de segurança do Google
+      const data = JSON.parse(json.substring(47).replace(/\);$/, ''));
+      const rows = data.table.rows;
+      const produtos = rows.map(row => ({
+        imagem: row.c[0]?.v || '',
+        nome: row.c[1]?.v || '',
+        descricao: row.c[2]?.v || '',
+        preco: row.c[3]?.v || ''
+      })).filter(p => p.imagem && p.nome && p.preco);
+      return produtos;
+    }
+
+    // Adicionar filtro de busca
+    let todosProdutos = [];
+    let produtosExibidos = 0;
+    const QUANTIDADE_POR_PAGINA = 6;
+    const carregarMaisBtn = document.getElementById('carregarMaisBtn');
+
+    function renderizarProdutosIncremental(produtos) {
+      const container = document.getElementById('produtos');
+      const proximaPagina = produtos.slice(produtosExibidos, produtosExibidos + QUANTIDADE_POR_PAGINA);
+      proximaPagina.forEach(produto => {
+        container.appendChild(criarCard(produto));
+      });
+      produtosExibidos += proximaPagina.length;
+      if (produtosExibidos < produtos.length) {
+        carregarMaisBtn.style.display = '';
+      } else {
+        carregarMaisBtn.style.display = 'none';
+      }
+    }
+
+    fetch(SHEET_URL)
+      .then(res => res.text())
+      .then(json => {
+        const produtos = processarDados(json);
+        todosProdutos = produtos;
+        produtosExibidos = 0;
+        document.getElementById('produtos').innerHTML = '';
+        if (produtos.length === 0) {
+          document.getElementById('produtos').innerHTML = '<div class="erro-produtos">Nenhum produto disponível no momento.</div>';
+          carregarMaisBtn.style.display = 'none';
+        } else {
+          renderizarProdutosIncremental(produtos);
+        }
+      })
+      .catch(err => {
+        document.getElementById('produtos').innerHTML = '<div class="erro-produtos">Erro ao carregar produtos. Verifique a planilha e tente novamente.</div>';
+        carregarMaisBtn.style.display = 'none';
+        console.error('Erro ao buscar dados da planilha:', err);
+      });
+
+    carregarMaisBtn.onclick = function() {
+      renderizarProdutosIncremental(todosProdutos);
+    };
+
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const termo = this.value.toLowerCase();
+      const container = document.getElementById('produtos');
+      container.innerHTML = '';
+      produtosExibidos = 0;
+      const filtrados = todosProdutos.filter(p => {
+        return (
+          p.nome.toLowerCase().includes(termo) ||
+          p.descricao.toLowerCase().includes(termo) ||
+          (p.categoria && p.categoria.toLowerCase().includes(termo)) ||
+          (p.localizacao && p.localizacao.toLowerCase().includes(termo))
+        );
+      });
+      if (filtrados.length === 0) {
+        container.innerHTML = '<div class="erro-produtos">Nenhum produto encontrado.</div>';
+        carregarMaisBtn.style.display = 'none';
+      } else {
+        renderizarProdutosIncremental(filtrados);
+      }
+    });
+
+    // Modal Quem Somos
+    const quemSomosBtn = document.getElementById('quemSomosBtn');
+    const quemSomosModal = document.getElementById('quemSomosModal');
+    const closeQuemSomos = document.getElementById('closeQuemSomos');
+    quemSomosBtn.onclick = () => {
+      quemSomosModal.style.display = 'flex';
+    };
+    closeQuemSomos.onclick = () => {
+      quemSomosModal.style.display = 'none';
+    };
+    window.onclick = function(event) {
+      if (event.target === quemSomosModal) {
+        quemSomosModal.style.display = 'none';
+      }
+    };
+
+    // Modal Zoom Imagem
+    const zoomModal = document.getElementById('zoomModal');
+    const zoomImg = document.getElementById('zoomImg');
+    const closeZoomModal = document.getElementById('closeZoomModal');
+    closeZoomModal.onclick = () => {
+      zoomModal.style.display = 'none';
+      zoomImg.src = '';
+    };
+    window.addEventListener('click', function(event) {
+      if (event.target === zoomModal) {
+        zoomModal.style.display = 'none';
+        zoomImg.src = '';
+      }
+    });
+  </script>
+</body>
+</html> 
